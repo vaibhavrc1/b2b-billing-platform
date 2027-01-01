@@ -1,0 +1,23 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" routerLink="/dashboard">b2b-billing-platform</a>
+    @if (isAuthenticated()) {
+      <nav class="nav-links" aria-label="Primary">
+        <a routerLink="/dashboard">Dashboard</a>
+        @if (isOrgAdmin()) {
+          <a routerLink="/admin/members">Members</a>
+        }
+      </nav>
+      <div class="user-bar">
+        <span class="badge">{{ tenantId() }}</span>
+        <span class="muted">{{ username() }}</span>
+        <button type="button" class="btn-secondary" (click)="signOut()">Sign out</button>
+      </div>
+    }
+  </div>
+  <div class="demo-disclaimer">Simulated demo data — not affiliated with Netflix.</div>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>
